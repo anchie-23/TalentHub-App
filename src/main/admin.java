@@ -9,8 +9,6 @@ public class admin {
     Scanner sc =  new Scanner(System.in);
     
     public void addAdmin() {
-    Scanner sc = new Scanner(System.in);
-    config con = new config();
 
     String username, email, password, status;
     int type;
@@ -59,8 +57,13 @@ public class admin {
 }
     
   public void updateUser() {
-    Scanner sc = new Scanner(System.in);
-    config con = new config();
+   
+    
+     String userQuery = "SELECT * FROM Users";
+     String[] userHeaders = {"User ID", "Name", "Email", "Role", "Portfolio (Artists)", "Budget(Recruiters)", "Status"};
+     String[] userColumns = {"userID", "name", "email", "role", "portfolio", "budget", "status"};
+     
+     con.viewRecords(userQuery, userHeaders, userColumns);
 
     System.out.println("\n=== UPDATE USER STATUS ===");
     System.out.print("Enter Username to update: ");
@@ -119,6 +122,12 @@ public class admin {
   public void deleteUser() {
           System.out.println("\n=== DELETE USER ===");
 
+     String userQuery = "SELECT * FROM Users";
+     String[] userHeaders = {"User ID", "Name", "Email", "Role", "Portfolio (Artists)", "Budget(Recruiters)", "Status"};
+     String[] userColumns = {"userID", "name", "email", "role", "portfolio", "budget", "status"};
+     
+     con.viewRecords(userQuery, userHeaders, userColumns); 
+    
     System.out.print("Enter the username of the user to delete: ");
     String username = sc.nextLine().trim();
 
@@ -155,7 +164,7 @@ public class admin {
           System.out.println("\n=== VIEW USERS ===");
 
      String userQuery = "SELECT * FROM Users";
-     String[] userHeaders = {"User ID", "Name", "Email", "Role", "Portfolio (Artists)", "Budget(Commissioners)", "Status"};
+     String[] userHeaders = {"User ID", "Name", "Email", "Role", "Portfolio (Artists)", "Budget(Recruiters)", "Status"};
      String[] userColumns = {"userID", "name", "email", "role", "portfolio", "budget", "status"};
      
      con.viewRecords(userQuery, userHeaders, userColumns);
@@ -171,7 +180,7 @@ public class admin {
     con.viewRecords(offerQuery, offerHeaders, offerColumns);
   }
   
-  public void checkCommissions() {
+  public void checkJobs() {
       System.out.println("\n=== CHECK TALENTS ===");
       
       String talentsQuery = "SELECT * FROM Talents";

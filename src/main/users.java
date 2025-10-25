@@ -5,74 +5,80 @@ import java.util.*;
 
 public class users {
     
-    public void admin(){
-        Scanner sc = new Scanner(System.in);
-        admin ad = new admin();
-        
-        System.out.println("Welcome to the Admin Dashboard");
-         System.out.println("1. Manage Admin and Users");
-         System.out.println("2. Veiw Offers");
-         System.out.println("3. Check Commissions");
-         System.out.print("Pick an option: ");
-         int opt = sc.nextInt();
-         while (true) {
-             if (opt > '4') {
-                System.out.print("Invalid option. Try Again: ");
-                opt = sc.nextInt();
-            } else {
+   public void admin() {
+    Scanner sc = new Scanner(System.in);
+    admin ad = new admin();
+
+    boolean stayLoggedIn = true;
+
+    while (stayLoggedIn) {
+        System.out.println("\n=== ADMIN DASHBOARD ===");
+        System.out.println("1. Manage Admin and Users");
+        System.out.println("2. View Offers");
+        System.out.println("3. Check Commissions");
+        System.out.println("4. Log Out");
+        System.out.print("Pick an option: ");
+
+        while (!sc.hasNextInt()) {
+            System.out.println("Invalid input. Please enter a number (1–4).");
+            sc.next();
+            System.out.print("Pick an option: ");
+        }
+
+        int opt = sc.nextInt();
+
+        switch (opt) {
+            case 1:
+                System.out.println("\n--- Manage Admin and Users ---");
+                System.out.println("1. Register an Admin");
+                System.out.println("2. Update User Status");
+                System.out.println("3. Delete an Account");
+                System.out.println("4. View Users");
+                System.out.print("Select an option: ");
+
+                while (!sc.hasNextInt()) {
+                    System.out.println("Invalid input. Please enter a number (1–4).");
+                    sc.next();
+                    System.out.print("Select an option: ");
+                }
+
+                int option = sc.nextInt();
+
+                switch (option) {
+                    case 1:
+                        ad.addAdmin();
+                        break;
+                    case 2:
+                        ad.updateUser();
+                        break;
+                    case 3:
+                        ad.deleteUser();
+                        break;
+                    case 4:
+                        ad.viewUser();
+                        break;
+                    default:
+                        System.out.println("Invalid option, try again.");
+                }
                 break;
-            }
-         }
-                                    
-            switch (opt){
-              case 1:
-                   System.out.println("What would you like to do? ");
-                   System.out.println("1. Register an Admin");
-                   System.out.println("2. Update User Status");
-                   System.out.println("3. Delete an account");
-                   System.out.println("4. View Users");
-                   
-                   System.out.print("Select an option: ");
-                   int option = sc.nextInt();
-                   
-                   while (true){
-                       if (option > '4') {
-                           System.out.print("Invalid option, Try Again: ");
-                           option = sc.nextInt();
-                       } else {
-                           break;
-                       }
-                   }
-                   
-                   switch (option) {
-                       case 1: 
-                           ad.addAdmin();
-                           break;
-                           
-                       case 2: 
-                           ad.updateUser();
-                           break;
-                           
-                       case 3:
-                           ad.deleteUser();
-                           break;
-                           
-                       case 4:
-                           ad.viewUser();
-                           break;
-                   }
-                   
-              break; 
-              
-              case 2:
-                  ad.viewOffers();
-              
-              break;
-              
-              case 3: 
-              break;
+
+            case 2:
+                ad.viewOffers();
+                break;
+
+            case 3:
+                ad.checkJobs();
+                break;
+
+            case 4:
+                System.out.println("Logging out...");
+                stayLoggedIn = false;
+                break;
+
+            default:
+                System.out.println("Invalid option, please try again.");
+                break;
+        }
     }
-            
-    }
-    
+}
 }
