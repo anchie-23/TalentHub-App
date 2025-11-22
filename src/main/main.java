@@ -43,53 +43,63 @@ public class main {
     }
 
     
-    public static void login() {
-        users us = new users();
-        Scanner sc = new Scanner(System.in);
-        config con = new config();
-                   System.out.print("Enter Username: ");
-                   String username = sc.next();
-                   System.out.print("Enter Password: ");
-                   String pass = sc.next();
-                   String hashedPass = con.hashPassword(pass);
+   public static void login() {
+    users us = new users();
+    Scanner sc = new Scanner(System.in);
+    config con = new config();
 
-                   while(true){
-                       String qr = "SELECT * FROM Users WHERE name = ? AND password = ?";
-                       java.util.List<java.util.Map<String, Object>> result = con.fetchRecords(qr, username, hashedPass);
-                       
-                       if (result.isEmpty()) {
-                           System.out.println("Login Failed! No such user exists.");
-                           break;
-                       } else {
-                           java.util.Map<String, Object> user = result.get(0);
-                           String stat = user.get("status").toString();
-                           String role = user.get("role").toString();
-                           if(stat.equals("SUSPENDED")){
-                               System.out.println("Your account is SUSPENDED for Innapropriate Behavior.");
-                               
-                               System.out.println("Contact admins for further inquiries.");
-                               break;
-                         } else if (stat.equals("TERMINATED")) {
-                               System.out.println("Your account has been TERMINATED  for Innapropriate Behavior.");
-                               break;
-                         } else {
-                                System.out.println("LOGIN SUCCESSFUL");
-                                if(role.equals("Admin")){
-                                    us.admin();
-                                    break;
-                                } else if (role.equals("Buyer")){
-                                    System.out.println("beep boop");
-                                    break;
-                                } else if (role.equals("Artist")){
-                                    System.out.println("baap beep");
-                                    break;
-                                }
-                              break;      
-                        }
-                                
-                       }
-                   }   
+    System.out.print("Enter Username: ");
+    String username = sc.next();
+    System.out.print("Enter Password: ");
+    String pass = sc.next();
+    String hashedPass = con.hashPassword(pass);
+
+    while (true) {
+        String qr = "SELECT * FROM Users WHERE name = ? AND password = ?";
+        java.util.List<java.util.Map<String, Object>> result = con.fetchRecords(qr, username, hashedPass);
+
+        if (result.isEmpty()) {
+            System.out.println("Login Failed! No such user exists.");
+            break;
+        }
+
+        java.util.Map<String, Object> user = result.get(0);
+        String stat = user.get("status").toString();
+        String role = user.get("role").toString();
+        int userID = Integer.parseInt(user.get("userID").toString());
+
+        if (stat.equals("SUSPENDED")) {
+            System.out.println("Your account is SUSPENDED.");
+            break;
+        } else if (stat.equals("TERMINATED")) {
+            System.out.println("Your account is TERMINATED.");
+            break;
+        }
+
+        // SUCCESS LOGIN
+        System.out.println("LOGIN SUCCESSFUL");
+
+        if (role.equals("Admin")) {
+            us.admin();
+            break;
+
+        } else if (role.equals("Artist")) {
+            artist ar = new artist();
+            ar.artistMenu(userID); 
+            break;
+
+        } else if (role.equals("Recruiter")) {
+            recruiter rc = new recruiter();
+            rc.recruiterMenu(userID); 
+            break;
+
+        } else {
+            System.out.println("Unknown role detected.");
+            break;
+        }
     }
+}
+
     
    public static void register() {
     Scanner sc = new Scanner(System.in);
